@@ -13,6 +13,7 @@ The project is currently focused on data validation and exploratory data analysi
 - Analyze time intervals between consecutive measurements.
 - Explore glucose dynamics and distributions.
 - Calculate descriptive statistics and compare glucose ranges.
+- Summarise time in range and glucose variability across the cohort.
 - Prepare the dataset for PostgreSQL integration.
 - Investigate relationships between glucose, insulin delivery, carbohydrate intake, and physical activity.
 
@@ -68,7 +69,19 @@ The notebook `01_data_exploration.ipynb` currently includes:
 - Percentages of measurements within selected glucose ranges
 - Loading the unified dataset and verifying its size and patient count
 
-Further analysis will extend these results to all participants.
+Further analysis extends these results to all participants.
+
+## Cohort Analysis
+
+`notebooks/03_cohort_overview.ipynb` describes all 25 patients:
+
+- Definitions of TBR2, TBR, TIR, TAR, TAR2, CV, and GMI
+- A per-patient table written to `data/processed/cohort_metrics.csv`
+- Pooled and patient-level metrics, reported separately because HUPA0027 supplies 53.43% of all rows
+- A stacked time-in-ranges chart, mean glucose with standard deviation, coefficient of variation, and record length versus TIR
+- Clinical flags and limitations
+
+Key results: pooled TIR is 71.72%, median patient TIR is 58.68%, 8 of 25 patients reach the 70% target, and 13 of 25 spend more than 5% of time below 70 mg/dL. The full report is `reports/cohort_overview.md`; figures with Russian labels are in `reports/figures/`.
 
 ## How to Run
 
@@ -109,8 +122,7 @@ Further analysis will extend these results to all participants.
 
 ## Planned Work
 
-- Extend exploratory data analysis to all participants.
-- Compare glucose variability and distributions across participants.
+- Analyze daily glucose profiles and hour-of-day patterns.
 - Investigate relationships between glucose, insulin delivery, carbohydrate intake, and physical activity.
 - Design a PostgreSQL database and implement data loading.
 - Develop machine learning models to explore glucose patterns and evaluate short-term glucose prediction.
