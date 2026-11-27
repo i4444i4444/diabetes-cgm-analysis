@@ -14,6 +14,7 @@ The project is currently focused on data validation and exploratory data analysi
 - Explore glucose dynamics and distributions.
 - Calculate descriptive statistics and compare glucose ranges.
 - Summarise time in range and glucose variability across the cohort.
+- Analyze daily glucose profiles, weekdays versus weekends, and post-meal rises.
 - Prepare the dataset for PostgreSQL integration.
 - Investigate relationships between glucose, insulin delivery, carbohydrate intake, and physical activity.
 
@@ -83,6 +84,18 @@ Further analysis extends these results to all participants.
 
 Key results: pooled TIR is 71.72%, median patient TIR is 58.68%, 8 of 25 patients reach the 70% target, and 13 of 25 spend more than 5% of time below 70 mg/dL. The full report is `reports/cohort_overview.md`; figures with Russian labels are in `reports/figures/`.
 
+## Daily Profiles
+
+`notebooks/04_daily_profiles.ipynb` looks at when glucose changes during the day:
+
+- Pooled hour-of-day profile: morning rise, midday dip, and evening peak
+- Heatmaps of the hour-by-patient and hour-by-day-of-week patterns
+- Weekday versus weekend comparison
+- Post-meal rise aligned to carbohydrate events
+- No consistent nocturnal dip
+
+Key results: the pooled day peaks at 152.6 mg/dL at 19:00 and dips to 130.8 mg/dL at 14:00; weekday and weekend means differ by only 1.2 mg/dL; a typical meal raises glucose 15.4 mg/dL, peaking at 60 minutes. The full report is `reports/daily_profiles.md`.
+
 ## How to Run
 
 1. Install the dependencies:
@@ -122,7 +135,6 @@ Key results: pooled TIR is 71.72%, median patient TIR is 58.68%, 8 of 25 patient
 
 ## Planned Work
 
-- Analyze daily glucose profiles and hour-of-day patterns.
 - Investigate relationships between glucose, insulin delivery, carbohydrate intake, and physical activity.
 - Design a PostgreSQL database and implement data loading.
 - Develop machine learning models to explore glucose patterns and evaluate short-term glucose prediction.
