@@ -47,7 +47,7 @@ notebooks/      steps 01-05, run in order
 reports/        written summaries of each step
 scripts/        raw-data validation and quality audit
 src/            builder for the combined parquet table
-sql/            PostgreSQL work (planned)
+sql/            schema, loader, and SQL queries
 ```
 
 ## Data Validation
@@ -143,6 +143,10 @@ Key results: the pooled day peaks at 152.6 mg/dL at 19:00 and dips to 130.8 mg/d
 
 Key results: a meal raises glucose by about 14 mg/dL at 60 minutes, but the logged meal size does not predict the rise; isolated corrections are followed by a 44 mg/dL fall over three hours; activity bouts are followed by a -5.3 mg/dL change over an hour against -1.3 mg/dL in quiet windows. The full report is `reports/glucose_drivers.md`.
 
+## SQL
+
+`sql/` contains a minimal PostgreSQL layer: one `measurements` table, a loader for `data/processed/patients.parquet`, and five queries that reproduce the core checks from notebooks 02-04. See `sql/README.md` for setup, query descriptions, and expected results.
+
 ## How to Run
 
 1. Install the dependencies:
@@ -178,11 +182,11 @@ Key results: a meal raises glucose by about 14 mg/dL at 60 minutes, but the logg
 - PyArrow (Parquet storage)
 - Jupyter Notebook
 - Git and GitHub
-- PostgreSQL (planned)
+- PostgreSQL (minimal SQL layer)
 
 ## Planned Work
 
-- Design a PostgreSQL database and implement data loading.
+- Extend the SQL layer with daily profiles and event studies.
 - Develop machine learning models to explore glucose patterns and evaluate short-term glucose prediction.
 - Evaluate model performance using appropriate validation methods and metrics.
 - Document analytical findings and limitations.
