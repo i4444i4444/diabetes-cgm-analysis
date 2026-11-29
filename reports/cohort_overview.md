@@ -127,10 +127,6 @@ Sorted by TIR from the lowest to the highest.
 
 | File | Content |
 |---|---|
-| `notebooks/03_cohort_overview.ipynb` | definitions, calculations, four figures, interpretation |
+| `notebooks/03_cohort_overview.ipynb` | definitions, calculations, four charts, interpretation |
 | `data/processed/cohort_metrics.csv` | per-patient metrics table |
 | `reports/cohort_overview.md` | this report |
-| `reports/figures/10_time_in_ranges_by_patient.png` | stacked time-in-ranges chart, Russian labels |
-| `reports/figures/11_mean_glucose_by_patient.png` | mean glucose and standard deviation, Russian labels |
-| `reports/figures/12_cv_by_patient.png` | coefficient of variation, Russian labels |
-| `reports/figures/13_readings_vs_tir.png` | record length versus TIR, Russian labels |

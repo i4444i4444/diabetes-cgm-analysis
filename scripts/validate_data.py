@@ -1,5 +1,16 @@
+"""Check the raw CSV files before they are combined into one table.
+
+Run this script from the project root:
+
+    python scripts/validate_data.py
+
+It prints one report per file and writes a summary to
+data/processed/validation_summary.csv.
+"""
+
 import glob
 import os
+
 import pandas as pd
 
 files = sorted(glob.glob("data/raw/*.csv"))
@@ -22,6 +33,7 @@ for file in files:
     print("Data types before conversion:")
     print(df.dtypes)
 
+    # Convert text to timestamps. Invalid values become NaT and are counted below.
     df["time"] = pd.to_datetime(df["time"], errors="coerce")
 
     time_diffs = df["time"].sort_values().diff().dropna()
@@ -60,7 +72,8 @@ os.makedirs("data/processed", exist_ok=True)
 
 results_df.to_csv(
     "data/processed/validation_summary.csv",
-    index=False
+    index=False,
+    lineterminator="\n",
 )
 
-print("Validation symmary saved.")
+print("Validation summary saved.")

@@ -15,8 +15,8 @@ The project is currently focused on data validation and exploratory data analysi
 - Calculate descriptive statistics and compare glucose ranges.
 - Summarise time in range and glucose variability across the cohort.
 - Analyze daily glucose profiles, weekdays versus weekends, and post-meal rises.
-- Prepare the dataset for PostgreSQL integration.
 - Investigate relationships between glucose, insulin delivery, carbohydrate intake, and physical activity.
+- Prepare the dataset for PostgreSQL integration.
 
 ## Dataset
 
@@ -36,6 +36,19 @@ Available variables include:
 | `carb_input` | Recorded carbohydrate intake |
 
 The exact units and semantics of individual variables should be confirmed using the dataset documentation.
+
+## Project structure
+
+```
+data/
+  raw/          original CSV files (not committed)
+  processed/    patients.parquet and small result tables
+notebooks/      steps 01-05, run in order
+reports/        written summaries of each step
+scripts/        raw-data validation and quality audit
+src/            builder for the combined parquet table
+sql/            PostgreSQL work (planned)
+```
 
 ## Data Validation
 
@@ -60,41 +73,75 @@ The initial validation covered all 25 CSV files and reported:
 
 These results describe structural checks and do not guarantee that every measurement is valid or clinically plausible.
 
-## Exploratory Data Analysis
+## Notebook guide
 
-The notebook `01_data_exploration.ipynb` currently includes:
+Run the notebooks from the `notebooks/` folder, in order. Each notebook reads `data/processed/patients.parquet` and writes a report in `reports/`.
 
+| Step | Notebook | Question | Report |
+|---|---|---|---|
+| 1 | `01_data_exploration.ipynb` | What does the table look like, and what does one patient look like? | - |
+| 2 | `02_data_quality.ipynb` | Can the data be used? Units, zeros, clipping, and missing treatment data. | `reports/data_quality.md` |
+| 3 | `03_cohort_overview.ipynb` | How much time is in range, and how different are the patients? | `reports/cohort_overview.md` |
+| 4 | `04_daily_profiles.ipynb` | When during the day does glucose change? | `reports/daily_profiles.md` |
+| 5 | `05_glucose_drivers.ipynb` | Which recorded signals move with glucose? | `reports/glucose_drivers.md` |
+
+## Step 1: Data exploration
+
+The notebook `01_data_exploration.ipynb` includes:
+
+- Loading the unified dataset and verifying its size and patient count
 - Glucose measurements over time for one participant
-- Glucose distribution histograms with different bin counts
+- A glucose distribution histogram
 - Descriptive statistics: mean, median, standard deviation, minimum, and maximum
 - Percentages of measurements within selected glucose ranges
-- Loading the unified dataset and verifying its size and patient count
 
 Further analysis extends these results to all participants.
 
-## Cohort Analysis
+## Step 2: Data quality
+
+`notebooks/02_data_quality.ipynb` checks whether the data can be used:
+
+- Structure: duplicates and gaps in the 5-minute grid
+- Glucose: clipping at the 40 mg/dL sensor floor and repeated values
+- Every column: zero share, number of events, and range
+- Units: carbohydrates and basal insulin
+
+Key results: the grid is complete and has no duplicates; 1,175 readings (0.38%) sit at the sensor floor; `carb_input` mixes servings and grams; four patients have no basal data. The full report is `reports/data_quality.md`.
+
+## Step 3: Cohort overview
 
 `notebooks/03_cohort_overview.ipynb` describes all 25 patients:
 
 - Definitions of TBR2, TBR, TIR, TAR, TAR2, CV, and GMI
 - A per-patient table written to `data/processed/cohort_metrics.csv`
 - Pooled and patient-level metrics, reported separately because HUPA0027 supplies 53.43% of all rows
-- A stacked time-in-ranges chart, mean glucose with standard deviation, coefficient of variation, and record length versus TIR
+- A stacked time-in-ranges chart, mean glucose with standard deviation, coefficient of variation, and record length per patient
 - Clinical flags and limitations
 
-Key results: pooled TIR is 71.72%, median patient TIR is 58.68%, 8 of 25 patients reach the 70% target, and 13 of 25 spend more than 5% of time below 70 mg/dL. The full report is `reports/cohort_overview.md`; figures with Russian labels are in `reports/figures/`.
+Key results: pooled TIR is 71.72%, median patient TIR is 58.68%, 8 of 25 patients reach the 70% target, and 13 of 25 spend more than 5% of time below 70 mg/dL. The full report is `reports/cohort_overview.md`.
 
-## Daily Profiles
+## Step 4: Daily profiles
 
 `notebooks/04_daily_profiles.ipynb` looks at when glucose changes during the day:
 
 - Pooled hour-of-day profile: morning rise, midday dip, and evening peak
-- Heatmaps of the hour-by-patient and hour-by-day-of-week patterns
+- Hour-of-day profiles for individual patients
 - Weekday versus weekend comparison
 - Post-meal rise aligned to carbohydrate events
 - No consistent nocturnal dip
 
 Key results: the pooled day peaks at 152.6 mg/dL at 19:00 and dips to 130.8 mg/dL at 14:00; weekday and weekend means differ by only 1.2 mg/dL; a typical meal raises glucose 15.4 mg/dL, peaking at 60 minutes. The full report is `reports/daily_profiles.md`.
+
+## Step 5: Glucose drivers
+
+`notebooks/05_glucose_drivers.ipynb` looks at which recorded signals move with glucose:
+
+- Contemporaneous correlations for insulin, carbohydrates, activity, and heart rate
+- Glucose response to meals of different logged sizes
+- Isolated correction boluses versus meal boluses
+- Activity bouts versus quiet windows
+
+Key results: a meal raises glucose by about 14 mg/dL at 60 minutes, but the logged meal size does not predict the rise; isolated corrections are followed by a 44 mg/dL fall over three hours; activity bouts are followed by a -5.3 mg/dL change over an hour against -1.3 mg/dL in quiet windows. The full report is `reports/glucose_drivers.md`.
 
 ## How to Run
 
@@ -135,7 +182,6 @@ Key results: the pooled day peaks at 152.6 mg/dL at 19:00 and dips to 130.8 mg/d
 
 ## Planned Work
 
-- Investigate relationships between glucose, insulin delivery, carbohydrate intake, and physical activity.
 - Design a PostgreSQL database and implement data loading.
 - Develop machine learning models to explore glucose patterns and evaluate short-term glucose prediction.
 - Evaluate model performance using appropriate validation methods and metrics.

@@ -1,3 +1,13 @@
+"""Print a quality summary of the prepared dataset.
+
+Run this script from the project root:
+
+    python scripts/audit_quality.py
+
+It reads data/processed/patients.parquet and writes two tables:
+data/processed/column_quality.csv and data/processed/patient_quality.csv.
+"""
+
 from pathlib import Path
 
 import pandas as pd
@@ -21,6 +31,7 @@ def load():
 
 
 def glucose_quality(data):
+    """Count readings at the sensor limits and outside the clinical ranges."""
     g = data["glucose"]
     return {
         "readings": len(g),
@@ -37,6 +48,7 @@ def glucose_quality(data):
 
 
 def column_quality(data):
+    """Describe each signal: zero share, number of events, and range."""
     rows = []
     for column in SIGNALS:
         values = data[column]
@@ -53,6 +65,7 @@ def column_quality(data):
 
 
 def patient_quality(data):
+    """Describe each patient: record length, coverage, and treatment events."""
     rows = []
     for patient_id, group in data.groupby("patient_id"):
         days = (group["time"].max() - group["time"].min()).total_seconds() / 86400

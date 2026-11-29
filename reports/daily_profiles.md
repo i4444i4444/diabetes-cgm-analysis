@@ -27,7 +27,7 @@ The pooled mean glucose for each hour shows:
 - Evening peak at 19:00-22:00, reaching 152.6 mg/dL at 19:00.
 - The night (00:00-05:00) stays around 137-142 mg/dL and is not the lowest part of the day.
 
-The per-patient heatmap shows this shape is an average of very different individual patterns.
+The per-patient profiles show that this shape is an average of very different individual patterns.
 
 ## Weekday versus weekend
 
@@ -72,12 +72,7 @@ The more consistent features are the morning rise and the evening peak.
 
 | File | Content |
 |---|---|
-| `notebooks/04_daily_profiles.ipynb` | calculations, five figures, interpretation |
+| `notebooks/04_daily_profiles.ipynb` | calculations, five charts, interpretation |
 | `data/processed/hourly_profile.csv` | pooled hourly mean, median, std, count |
 | `data/processed/weekday_weekend.csv` | per-patient weekday and weekend means |
 | `reports/daily_profiles.md` | this report |
-| `reports/figures/14_hourly_profile.png` | pooled hour-of-day profile |
-| `reports/figures/15_hour_by_patient.png` | hour by patient heatmap |
-| `reports/figures/16_hupa0027_hour_by_weekday.png` | HUPA0027 hour by day-of-week heatmap |
-| `reports/figures/17_weekday_weekend.png` | weekday versus weekend scatter |
-| `reports/figures/18_post_meal_glucose.png` | glucose after a carbohydrate event |
