@@ -25,10 +25,10 @@ Available variables include:
 |---|---|
 | `time` | Timestamp of the observation |
 | `glucose` | Glucose measurement |
-| `calories` | Calories-related measurement |
+| `calories` | Calories burned in the interval |
 | `heart_rate` | Heart rate |
-| `steps` | Step count |
-| `basal_rate` | Basal insulin delivery |
+| `steps` | Step count in the interval |
+| `basal_rate` | Basal insulin delivered in the interval |
 | `bolus_volume_delivered` | Delivered bolus insulin |
 | `carb_input` | Recorded carbohydrate intake |
 
@@ -41,7 +41,7 @@ data/
   raw/          original CSV files (not committed)
   processed/    patients.parquet and small result tables
 notebooks/      steps 01-05, run in order
-reports/        written summaries of each step
+reports/        written summaries for steps 02-05
 scripts/        raw-data validation and quality audit
 src/            builder for the combined parquet table
 sql/            schema, loader, and SQL queries
@@ -72,7 +72,7 @@ These results describe structural checks and do not guarantee that every measure
 
 ## Notebook guide
 
-Run the notebooks from the `notebooks/` folder, in order. Each notebook reads `data/processed/patients.parquet` and writes a report in `reports/`.
+Run the notebooks from the `notebooks/` folder, in order. Each notebook reads `data/processed/patients.parquet`. Some notebooks also write result tables to `data/processed/`; the written summaries are in `reports/`.
 
 | Step | Notebook | Question | Report |
 |---|---|---|---|
@@ -110,7 +110,7 @@ Run the notebooks from the `notebooks/` folder, in order. Each notebook reads `d
    python src/data.py
    ```
 
-   Expected output:
+   The main checks are:
 
    ```
    Rows: 309392
@@ -121,7 +121,7 @@ Run the notebooks from the `notebooks/` folder, in order. Each notebook reads `d
 
 4. Open a notebook from the `notebooks/` folder and run it from there, because the notebooks use paths relative to that folder.
 
-5. Optional checks on the raw files and the prepared table:
+5. From the project root, optional checks on the raw files and the prepared table:
 
    ```bash
    python scripts/validate_data.py
@@ -134,18 +134,19 @@ Run the notebooks from the `notebooks/` folder, in order. Each notebook reads `d
 
 - Python
 - pandas
+- NumPy
 - Matplotlib
 - PyArrow (Parquet storage)
 - Jupyter Notebook
 - Git and GitHub
 - PostgreSQL (minimal SQL layer)
+- psycopg2 (PostgreSQL driver)
 
 ## Planned Work
 
 - Extend the SQL layer with daily profiles and event studies.
 - Develop machine learning models to explore glucose patterns and evaluate short-term glucose prediction.
 - Evaluate model performance using appropriate validation methods and metrics.
-- Document analytical findings and limitations.
 
 ## Responsible Data Handling
 
