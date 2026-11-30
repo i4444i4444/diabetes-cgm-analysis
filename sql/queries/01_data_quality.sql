@@ -1,5 +1,3 @@
--- Size, time coverage, duplicates, glucose limits, and zero shares.
-
 SELECT
     COUNT(*) AS rows,
     COUNT(DISTINCT patient_id) AS patients,
@@ -23,31 +21,13 @@ SELECT
     COUNT(*) FILTER (WHERE glucose > 400) AS readings_above_400
 FROM measurements;
 
-SELECT 'glucose' AS column_name,
-       ROUND(100.0 * COUNT(*) FILTER (WHERE glucose = 0) / COUNT(*), 2) AS zero_pct
-FROM measurements
-UNION ALL
-SELECT 'calories',
-       ROUND(100.0 * COUNT(*) FILTER (WHERE calories = 0) / COUNT(*), 2)
-FROM measurements
-UNION ALL
-SELECT 'heart_rate',
-       ROUND(100.0 * COUNT(*) FILTER (WHERE heart_rate = 0) / COUNT(*), 2)
-FROM measurements
-UNION ALL
-SELECT 'steps',
-       ROUND(100.0 * COUNT(*) FILTER (WHERE steps = 0) / COUNT(*), 2)
-FROM measurements
-UNION ALL
-SELECT 'basal_rate',
-       ROUND(100.0 * COUNT(*) FILTER (WHERE basal_rate = 0) / COUNT(*), 2)
-FROM measurements
-UNION ALL
-SELECT 'bolus_volume_delivered',
-       ROUND(100.0 * COUNT(*) FILTER (WHERE bolus_volume_delivered = 0) / COUNT(*), 2)
-FROM measurements
-UNION ALL
-SELECT 'carb_input',
-       ROUND(100.0 * COUNT(*) FILTER (WHERE carb_input = 0) / COUNT(*), 2)
-FROM measurements
-ORDER BY column_name;
+-- share of zeros
+SELECT
+    ROUND(100.0 * COUNT(*) FILTER (WHERE glucose = 0) / COUNT(*), 2) AS glucose,
+    ROUND(100.0 * COUNT(*) FILTER (WHERE calories = 0) / COUNT(*), 2) AS calories,
+    ROUND(100.0 * COUNT(*) FILTER (WHERE heart_rate = 0) / COUNT(*), 2) AS heart_rate,
+    ROUND(100.0 * COUNT(*) FILTER (WHERE steps = 0) / COUNT(*), 2) AS steps,
+    ROUND(100.0 * COUNT(*) FILTER (WHERE basal_rate = 0) / COUNT(*), 2) AS basal_rate,
+    ROUND(100.0 * COUNT(*) FILTER (WHERE bolus_volume_delivered = 0) / COUNT(*), 2) AS bolus,
+    ROUND(100.0 * COUNT(*) FILTER (WHERE carb_input = 0) / COUNT(*), 2) AS carbs
+FROM measurements;

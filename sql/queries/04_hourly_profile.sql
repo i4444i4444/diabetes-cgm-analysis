@@ -1,5 +1,3 @@
--- Pooled mean glucose by hour of day.
-
 SELECT
     EXTRACT(HOUR FROM time)::int AS hour,
     COUNT(*) AS readings,

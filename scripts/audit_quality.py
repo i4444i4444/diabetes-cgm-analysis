@@ -1,13 +1,3 @@
-"""Print a quality summary of the prepared dataset.
-
-Run this script from the project root:
-
-    python scripts/audit_quality.py
-
-It reads data/processed/patients.parquet and writes two tables:
-data/processed/column_quality.csv and data/processed/patient_quality.csv.
-"""
-
 from pathlib import Path
 
 import pandas as pd
@@ -31,7 +21,6 @@ def load():
 
 
 def glucose_quality(data):
-    """Count readings at the sensor limits and outside the clinical ranges."""
     g = data["glucose"]
     return {
         "readings": len(g),
@@ -48,7 +37,6 @@ def glucose_quality(data):
 
 
 def column_quality(data):
-    """Describe each signal: zero share, number of events, and range."""
     rows = []
     for column in SIGNALS:
         values = data[column]
@@ -65,7 +53,6 @@ def column_quality(data):
 
 
 def patient_quality(data):
-    """Describe each patient: record length, coverage, and treatment events."""
     rows = []
     for patient_id, group in data.groupby("patient_id"):
         days = (group["time"].max() - group["time"].min()).total_seconds() / 86400
@@ -73,7 +60,7 @@ def patient_quality(data):
             "patient_id": patient_id,
             "days": round(days, 1),
             "readings": len(group),
-            "expected_readings": int(round(days * 288)),
+            "expected_readings": int(round(days * 288)),  # 288 rows per day
             "coverage_pct": round(len(group) / (days * 288) * 100, 1),
             "pct_glucose_at_40": round((group["glucose"] == 40).mean() * 100, 2),
             "basal_events": int((group["basal_rate"] > 0).sum()),

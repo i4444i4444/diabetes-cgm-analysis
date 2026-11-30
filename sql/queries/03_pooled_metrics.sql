@@ -1,5 +1,3 @@
--- Pooled metrics: every 5-minute row has the same weight.
-
 SELECT
     COUNT(*) AS readings,
     COUNT(DISTINCT patient_id) AS patients,
@@ -13,8 +11,6 @@ SELECT
     ROUND((100.0 * COUNT(*) FILTER (WHERE glucose > 250) / COUNT(*))::numeric, 2) AS tar2_pct,
     ROUND((3.31 + 0.02392 * AVG(glucose))::numeric, 2) AS gmi_pct
 FROM measurements;
-
--- Median patient TIR: every patient has the same weight.
 
 SELECT
     ROUND(

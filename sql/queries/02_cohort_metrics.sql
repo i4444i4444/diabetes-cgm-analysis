@@ -1,5 +1,3 @@
--- Per-patient glucose metrics, sorted from the worst TIR to the best.
-
 SELECT
     patient_id,
     COUNT(*) AS readings,

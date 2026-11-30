@@ -1,19 +1,4 @@
-"""Load data/processed/patients.parquet into PostgreSQL.
-
-Run from the project root:
-
-    python sql/load.py
-
-Set DATABASE_URL first. Examples:
-
-    PowerShell:
-        $env:DATABASE_URL = "postgresql://postgres:postgres@localhost:5432/cgm"
-
-    bash:
-        export DATABASE_URL="postgresql://postgres:postgres@localhost:5432/cgm"
-
-The script drops and recreates the `measurements` table, then copies all rows.
-"""
+"""Load patients.parquet into PostgreSQL."""
 
 import argparse
 import io
@@ -67,7 +52,7 @@ def main():
 
     with psycopg2.connect(args.database_url) as connection:
         with connection.cursor() as cursor:
-            # schema.sql contains simple statements separated by semicolons.
+            # run schema.sql one statement at a time
             for statement in schema_sql.split(";"):
                 if statement.strip():
                     cursor.execute(statement)

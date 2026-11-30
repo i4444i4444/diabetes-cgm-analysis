@@ -1,13 +1,3 @@
-"""Combine the raw CSV files into one parquet table.
-
-Run this script from the project root:
-
-    python src/data.py
-
-The output is data/processed/patients.parquet. Units are kept exactly as
-stored in the source files; conversions are applied later, in the analysis.
-"""
-
 from pathlib import Path
 
 import pandas as pd

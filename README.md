@@ -2,21 +2,18 @@
 
 ## Overview
 
-This project explores continuous glucose monitoring (CGM) data and related physiological and behavioral measurements using Python. The goal is to validate the dataset, investigate glucose patterns, and prepare the data for further analysis and storage in PostgreSQL.
+This project explores continuous glucose monitoring (CGM) data and related physiological and behavioral measurements using Python. The goal is to validate the dataset, investigate glucose patterns, and load the prepared data into PostgreSQL.
 
-The project is currently focused on data validation and exploratory data analysis (EDA).
+The project is currently focused on data validation, exploratory data analysis (EDA), and a small SQL layer.
 
 ## Objectives
 
-- Validate the structure and quality of CSV files.
-- Check missing values, duplicate records, and timestamp validity.
-- Analyze time intervals between consecutive measurements.
-- Explore glucose dynamics and distributions.
-- Calculate descriptive statistics and compare glucose ranges.
-- Summarise time in range and glucose variability across the cohort.
-- Analyze daily glucose profiles, weekdays versus weekends, and post-meal rises.
-- Investigate relationships between glucose, insulin delivery, carbohydrate intake, and physical activity.
-- Prepare the dataset for PostgreSQL integration.
+- Validate the raw CSV files and the combined dataset.
+- Check data quality: missing values, duplicates, timestamps, and sensor limits.
+- Describe glucose control across the cohort: time in range and variability.
+- Analyze daily profiles, weekdays versus weekends, and post-meal rises.
+- Investigate which recorded signals move with glucose.
+- Load the data into PostgreSQL and query it with SQL.
 
 ## Dataset
 
@@ -35,7 +32,7 @@ Available variables include:
 | `bolus_volume_delivered` | Delivered bolus insulin |
 | `carb_input` | Recorded carbohydrate intake |
 
-The exact units and semantics of individual variables should be confirmed using the dataset documentation.
+The exact units and semantics of individual variables should be confirmed using the dataset documentation. See `data_dictionary.md` for the units used in this project.
 
 ## Project structure
 
@@ -85,63 +82,13 @@ Run the notebooks from the `notebooks/` folder, in order. Each notebook reads `d
 | 4 | `04_daily_profiles.ipynb` | When during the day does glucose change? | `reports/daily_profiles.md` |
 | 5 | `05_glucose_drivers.ipynb` | Which recorded signals move with glucose? | `reports/glucose_drivers.md` |
 
-## Step 1: Data exploration
+## Key results
 
-The notebook `01_data_exploration.ipynb` includes:
-
-- Loading the unified dataset and verifying its size and patient count
-- Glucose measurements over time for one participant
-- A glucose distribution histogram
-- Descriptive statistics: mean, median, standard deviation, minimum, and maximum
-- Percentages of measurements within selected glucose ranges
-
-Further analysis extends these results to all participants.
-
-## Step 2: Data quality
-
-`notebooks/02_data_quality.ipynb` checks whether the data can be used:
-
-- Structure: duplicates and gaps in the 5-minute grid
-- Glucose: clipping at the 40 mg/dL sensor floor and repeated values
-- Every column: zero share, number of events, and range
-- Units: carbohydrates and basal insulin
-
-Key results: the grid is complete and has no duplicates; 1,175 readings (0.38%) sit at the sensor floor; `carb_input` mixes servings and grams; four patients have no basal data. The full report is `reports/data_quality.md`.
-
-## Step 3: Cohort overview
-
-`notebooks/03_cohort_overview.ipynb` describes all 25 patients:
-
-- Definitions of TBR2, TBR, TIR, TAR, TAR2, CV, and GMI
-- A per-patient table written to `data/processed/cohort_metrics.csv`
-- Pooled and patient-level metrics, reported separately because HUPA0027 supplies 53.43% of all rows
-- A stacked time-in-ranges chart, mean glucose with standard deviation, coefficient of variation, and record length per patient
-- Clinical flags and limitations
-
-Key results: pooled TIR is 71.72%, median patient TIR is 58.68%, 8 of 25 patients reach the 70% target, and 13 of 25 spend more than 5% of time below 70 mg/dL. The full report is `reports/cohort_overview.md`.
-
-## Step 4: Daily profiles
-
-`notebooks/04_daily_profiles.ipynb` looks at when glucose changes during the day:
-
-- Pooled hour-of-day profile: morning rise, midday dip, and evening peak
-- Hour-of-day profiles for individual patients
-- Weekday versus weekend comparison
-- Post-meal rise aligned to carbohydrate events
-- No consistent nocturnal dip
-
-Key results: the pooled day peaks at 152.6 mg/dL at 19:00 and dips to 130.8 mg/dL at 14:00; weekday and weekend means differ by only 1.2 mg/dL; a typical meal raises glucose 15.4 mg/dL, peaking at 60 minutes. The full report is `reports/daily_profiles.md`.
-
-## Step 5: Glucose drivers
-
-`notebooks/05_glucose_drivers.ipynb` looks at which recorded signals move with glucose:
-
-- Contemporaneous correlations for insulin, carbohydrates, activity, and heart rate
-- Glucose response to meals of different logged sizes
-- Isolated correction boluses versus meal boluses
-- Activity bouts versus quiet windows
-
-Key results: a meal raises glucose by about 14 mg/dL at 60 minutes, but the logged meal size does not predict the rise; isolated corrections are followed by a 44 mg/dL fall over three hours; activity bouts are followed by a -5.3 mg/dL change over an hour against -1.3 mg/dL in quiet windows. The full report is `reports/glucose_drivers.md`.
+- **Step 1:** 309,392 rows and 25 patients on a complete 5-minute grid.
+- **Step 2:** no duplicates or missing values; 1,175 readings (0.38%) sit at the 40 mg/dL sensor floor; `carb_input` mixes servings and grams.
+- **Step 3:** pooled TIR is 71.72%, median patient TIR is 58.68%, and 8 of 25 patients reach the 70% target.
+- **Step 4:** the pooled day peaks at 152.6 mg/dL at 19:00 and dips to 130.8 mg/dL at 14:00; weekday and weekend means differ by 1.2 mg/dL.
+- **Step 5:** a meal raises glucose by about 14 mg/dL at 60 minutes; isolated corrections are followed by a 44 mg/dL fall over three hours; activity bouts are followed by -5.3 mg/dL versus -1.3 mg/dL in quiet windows.
 
 ## SQL
 
@@ -173,6 +120,15 @@ Key results: a meal raises glucose by about 14 mg/dL at 60 minutes, but the logg
    ```
 
 4. Open a notebook from the `notebooks/` folder and run it from there, because the notebooks use paths relative to that folder.
+
+5. Optional checks on the raw files and the prepared table:
+
+   ```bash
+   python scripts/validate_data.py
+   python scripts/audit_quality.py
+   ```
+
+6. Optional SQL layer: follow `sql/README.md` to load the table and run the queries.
 
 ## Technologies
 

@@ -1,5 +1,3 @@
--- Weekday versus weekend mean glucose.
-
 SELECT
     CASE
         WHEN EXTRACT(ISODOW FROM time) >= 6 THEN 'weekend'

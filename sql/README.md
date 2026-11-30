@@ -16,6 +16,14 @@ loader, and five queries.
 | `queries/04_hourly_profile.sql` | Mean glucose by hour of day |
 | `queries/05_weekday_weekend.sql` | Weekday versus weekend mean glucose |
 
+## SQL patterns used
+
+- `COUNT(*) FILTER (WHERE ...)` counts only the rows that match a condition.
+- `ROUND(value::numeric, 2)` casts to `numeric` because PostgreSQL needs that
+  type for the two-argument form of `round`.
+- `PERCENTILE_CONT(0.5)` computes the median.
+- `COPY ... FROM STDIN` is the fastest way to load many rows into a table.
+
 ## 1. Start PostgreSQL
 
 Use an existing server, or start one with Docker:

@@ -1,6 +1,3 @@
--- Minimal schema for the CGM analysis.
--- The loader drops and recreates this table on every run.
-
 DROP TABLE IF EXISTS measurements;
 
 CREATE TABLE measurements (
@@ -15,6 +12,3 @@ CREATE TABLE measurements (
     carb_input DOUBLE PRECISION,
     PRIMARY KEY (patient_id, time)
 );
-
-COMMENT ON TABLE measurements IS
-    '5-minute CGM, insulin, meal, and activity data, one row per patient and timestamp.';
